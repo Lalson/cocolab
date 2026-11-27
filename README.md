@@ -18,7 +18,7 @@ Any static host (Netlify, Vercel, GitHub Pages, nginx) can serve the folder as i
 |---|---|
 | `index.html` | The home page. Self-contained: its CSS and JS are inside it. |
 | `cocoroute.html`, `cocomio.html`, `cocotrado.html` | The product pages. **Generated.** Do not edit by hand. |
-| `privacy.html`, `terms.html`, `company.html` | Privacy notice, terms of use and company details. **Generated** by `build-products.js`; edit the text there. |
+| `privacy.html`, `terms.html`, `refunds.html`, `company.html` | Privacy notice, terms of use, refunds and cancellation policy, and company details. **Generated** by `build-products.js`; edit the text there. |
 | `about.html` | The About page. **Generated** by `build-products.js`. The story is in `ABOUT` there; while it is empty the page shows a dashed "to write" box, while `ABOUT.draft.story` is true it shows in a dashed "draft" box with [blanks] highlighted, and `npm run build` says what is left. |
 | `404.html` | The page GitHub Pages shows for an address that does not exist. **Generated.** |
 | `products-data.js` | All the content of the product pages, in one place. |

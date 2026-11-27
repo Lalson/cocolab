@@ -1,4 +1,4 @@
-/* Builds cocoroute.html, cocomio.html, cocotrado.html, privacy.html, terms.html, company.html, about.html and 404.html
+/* Builds cocoroute.html, cocomio.html, cocotrado.html, privacy.html, terms.html, refunds.html, company.html, about.html and 404.html
    from products-data.js.
    Run:  node build-products.js
    The pages are static HTML (good for search engines); product.js only adds the menus, theme and animations. */
@@ -102,7 +102,7 @@ function footer(){
       return '<a href="'+COMPANY[s[0]]+'" target="_blank" rel="noopener" aria-label="CocoLabs on '+s[1]+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="'+s[2]+'"/></svg></a>';}).join('')+'</div></div>'+
    col('Products',ORDER.map(function(o){return [PRODUCTS[o].name,fileFor(o)];}).concat([['Compare all '+countWord,'index.html#compare']]))+
    col('Company',[['About CocoLabs','about.html'],['Book a demo','index.html#contact']].concat(COMPANY.linkedin?[['LinkedIn',COMPANY.linkedin,1]]:[],COMPANY.facebook?[['Facebook',COMPANY.facebook,1]]:[],COMPANY.instagram?[['Instagram',COMPANY.instagram,1]]:[]))+
-   col('Legal',[['Company details','company.html'],['Privacy notice','privacy.html'],['Terms of use','terms.html']])+
+   col('Legal',[['Company details','company.html'],['Privacy notice','privacy.html'],['Terms of use','terms.html'],['Refunds and cancellation','refunds.html']])+
    '</div><div class="wrap foot-base"><span>© 2026 '+COMPANY.legal+' · Registry code '+COMPANY.registry+' · '+COMPANY.address+' (EU)</span></div></footer>';
 }
 
@@ -219,6 +219,24 @@ function terms(){
   ];
   return head('Terms of use · CocoLabs','The terms for using the CocoLabs website.','terms')+
    body('route',GENERATED,null,textPage('Terms of use','Terms for using this website','Short and in plain words.',parts));
+}
+
+/* Refunds and cancellation for paid subscriptions and custom work (card payments go through Stripe).
+   A draft in plain words; the 14-day first-payment refund is a business choice, so check it before changing.
+   Have it checked before relying on it. */
+function refunds(){
+  var parts=[
+    ['What this covers','<p>Paid subscriptions to CocoRoute, CocoMio and CocoTrado, and custom software work, bought from '+COMPANY.legal+' (registry code '+COMPANY.registry+'). Card payments are processed securely by Stripe. Our products are made for businesses. If you buy as a consumer, the consumer rights of your country also apply, and nothing here limits them.</p>'],
+    ['How billing works','<ul><li>Subscriptions are billed in advance, monthly or yearly, as shown when you sign up or on your invoice.</li><li>They renew automatically at the end of each period until you cancel.</li><li>Prices are shown before you pay. If a price changes, we tell you by email at least 30 days before it applies to you.</li></ul>'],
+    ['Cancelling a subscription','<ul><li>You can cancel at any time: in your account settings where the product offers it, or by writing to '+mail()+' from the email address on your account.</li><li>Cancelling stops the next renewal. You keep access until the end of the period you have already paid for, and you are not charged again.</li><li>Before your access ends you can export your data. After the paid period ends we keep it for 30 days, then delete it.</li></ul>'],
+    ['Refunds','<ul><li><b>Your first payment:</b> if a product is not right for you, ask within 14 days of your first payment for that product and we refund it in full, monthly or yearly.</li><li><b>Renewals:</b> a renewal that has already been charged is not refunded, but you can cancel so it does not renew again. Exception: if you meant to cancel and write to us within 7 days of a renewal without having used the product since, we refund that renewal.</li><li><b>Mistakes and outages:</b> double charges, charges after you cancelled, and other billing errors are refunded in full. If a product is unavailable for a long time through our fault, we refund or credit the time lost.</li></ul>'],
+    ['Custom software work','<p>Projects we build for you follow the written proposal or agreement for that project, which sets out the price, the milestones and what happens if the work stops. As a rule, an advance for work not yet started is refunded, and work already delivered and accepted is not.</p>'],
+    ['How to ask for a refund','<p>Write to '+mail()+' with your company name, the product, and the invoice or receipt number. We answer within 3 working days. Approved refunds go back to the card or account you paid with; your bank usually shows them within 5 to 10 working days.</p>'],
+    ['Disputes','<p>If something looks wrong on your statement, please write to us first. We can usually fix it faster than a card dispute. Card payments appear on your statement as COCOLABS.EU.</p>'],
+    ['Changes and contact','<p>If this policy changes, the new version appears here with its date, and it applies to payments made after that date. Last updated: 27 November 2026. Questions: '+mail()+'.</p>']
+  ];
+  return head('Refunds and cancellation · CocoLabs','How to cancel a CocoLabs subscription and when you get your money back.','refunds')+
+   body('route',GENERATED,null,textPage('Refunds and cancellation','Refunds and cancellation','Short and in plain words.',parts));
 }
 
 /* Company details (imprint), from COMPANY and the public Business Register entry */
@@ -338,5 +356,5 @@ function notFound(){
    body('route',GENERATED,null,main);
 }
 
-[['privacy.html',privacy],['terms.html',terms],['company.html',company],['about.html',about],['404.html',notFound]].forEach(function(f){fs.writeFileSync(f[0],f[1]());console.log('wrote',f[0]);});
+[['privacy.html',privacy],['terms.html',terms],['refunds.html',refunds],['company.html',company],['about.html',about],['404.html',notFound]].forEach(function(f){fs.writeFileSync(f[0],f[1]());console.log('wrote',f[0]);});
 var gaps=aboutGaps();if(gaps)console.log('about.html is not final yet: '+gaps+' draft'+(gaps>1?'s or placeholders':' or placeholder')+' left (ABOUT in build-products.js)');
