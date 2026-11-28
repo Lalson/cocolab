@@ -347,3 +347,20 @@ mark.blank{background:var(--warn-tint);color:var(--warn);font-weight:700;padding
   .step .cardm,.step.flip .cardm{grid-column:2;grid-row:2}
 }
 @media (max-width: 600px){.feat-grid{grid-template-columns:1fr}.ctas .btn{width:100%}.cta-band .ctas{width:100%}.spark{display:none}.mini .row{font-size:13px}.mini .row .r{white-space:normal;text-align:right}}
+
+/* Pricing page. TEMPORARY, for Stripe's account review: remove together with PRICING in build-products.js */
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:48px}
+@media (max-width: 960px){.price-grid{grid-template-columns:1fr}}
+.plan{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:26px;border-radius:28px;background:var(--pt);border:2px solid var(--pl)}
+.plan .logo{width:52px;height:52px}
+.plan h3{font-size:28px;margin-bottom:6px}
+.plan .tag{background:var(--card)}
+.plan .amt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.plan .amt b{font-family:var(--display);font-size:46px;font-weight:700;line-height:1}
+.plan .amt span{font-weight:700;color:var(--muted)}
+.plan .alt{font-size:14px;color:var(--muted);margin-top:-6px}
+.plan ul{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.plan li{display:flex;gap:8px;align-items:flex-start}
+.plan li svg{flex:none;margin-top:2px;color:var(--pc)}
+.plan .btn{margin-top:auto;align-self:stretch}
+.plan .go{font-weight:800;font-size:15px;align-self:center}

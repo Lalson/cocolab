@@ -1,4 +1,5 @@
-/* Builds cocoroute.html, cocomio.html, cocotrado.html, privacy.html, terms.html, refunds.html, company.html, about.html and 404.html
+/* Builds cocoroute.html, cocomio.html, cocotrado.html, privacy.html, terms.html, refunds.html, company.html, about.html, 404.html
+   and, while PRICING is set, pricing.html
    from products-data.js.
    Run:  node build-products.js
    The pages are static HTML (good for search engines); product.js only adds the menus, theme and animations. */
@@ -12,6 +13,17 @@ var COMPANY={legal:'CocoLabs OÜ',country:'Estonia',registry:'17630550',euid:'EE
   address:'Tööstuse tn 75-71, 10416 Tallinn, Harju County, Estonia',board:'Lalson Chittilappilly Lawrence',email:'hello@cocolabs.eu',
   site:'https://cocolabs.eu',register:'https://ariregister.rik.ee/eng/company/17630550',linkedin:'https://www.linkedin.com/company/cocolabs-eu',
   facebook:'https://www.facebook.com/profile.php?id=61595835028004',instagram:'https://www.instagram.com/cocolabs.eu/'};
+/* TEMPORARY pricing page, added 28 November 2026 so that Stripe's account review finds prices on the site.
+   To take it down: set PRICING to null and run npm run build (that deletes pricing.html and drops its links from
+   every generated page), then remove the lines marked PRICING in index.html and the pricing block at the end of product.css. */
+var PRICING={updated:'28 November 2026',plans:[
+  {k:'route',price:'€15',unit:'per user / month',alt:'or €150 per user / year',
+   items:['Enquiry pipeline and quick PDF quotes','Customer profiles and rate memory','Follow-up reminders and a team overview','Works on the phone']},
+  {k:'mio',price:'€3',unit:'per employee / month',alt:'minimum 10 employees · or €30 per employee / year',
+   items:['Punch clock with geofence','Leave, approvals and document expiry','Month-end close and payroll export','The Academy and the career ladder']},
+  {k:'trado',price:'€49',unit:'per company / month',alt:'up to 5 users, then €9 per extra user / month · or €490 per year',
+   items:['Balance per client and currency','Deals, documents and cross-currency payments','Two-signature payments and fee rules','Client statements in Excel and PDF']}
+]};
 var words=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
 var countWord=words[ORDER.length]||String(ORDER.length);
 var IC={
@@ -78,13 +90,13 @@ function header(k){
     '<div class="menu" id="productsMenu" hidden><span class="menu-label">OUR PRODUCTS · EACH HAS ITS OWN PAGE</span>'+
     ORDER.map(function(o){var q=PRODUCTS[o];return '<a class="menu-item'+(o===k?' now':'')+'" href="'+fileFor(o)+'"'+(o===k?' aria-current="page"':'')+'>'+logo(o,52)+'<span class="txt"><span class="name">'+q.name+' <span class="tag bg-'+o+' t-'+o+'">'+q.tag+'</span></span><span class="desc">'+q.menu+'</span></span><span class="dom t-'+o+'">'+(o===k?'You are here':'Learn more →')+'</span></a>';}).join('')+
     '<div class="menu-foot"><span>Not sure which fits?</span><a href="index.html#compare">Compare all '+countWord+' →</a></div></div></div>'+
-    '<a href="index.html#compare">Compare</a><a href="about.html">About</a><a href="index.html#contact">Contact</a></nav>'+
+    '<a href="index.html#compare">Compare</a>'+(PRICING?'<a href="pricing.html">Pricing</a>':'')+'<a href="about.html">About</a><a href="index.html#contact">Contact</a></nav>'+
    '<div class="head-cta"><button class="daynight" id="themeBtn" type="button" role="switch" aria-checked="false" aria-label="Night mode"><span class="dn-track"><span class="dn-cloud" aria-hidden="true"></span><span class="dn-star s1" aria-hidden="true"></span><span class="dn-star s2" aria-hidden="true"></span><span class="dn-star s3" aria-hidden="true"></span><span class="dn-knob" aria-hidden="true"><span class="dn-crater c1"></span><span class="dn-crater c2"></span></span></span></button>'+
    '<a class="btn btn-dark" href="'+demoHref+'">Book a demo</a>'+
    '<button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>'+
    '<nav class="mobile-nav" id="mobileNav" aria-label="Mobile" hidden>'+
     ORDER.map(function(o){var q=PRODUCTS[o];return '<a class="m-prod" href="'+fileFor(o)+'">'+logo(o,36)+'<span>'+q.name+'<small>'+nice(q.tag)+'</small></span></a>';}).join('')+
-    '<a href="index.html#compare">Compare the '+countWord+'</a><a href="about.html">About CocoLabs</a><a class="btn btn-dark" href="'+demoHref+'">Book a demo</a></nav>'+
+    '<a href="index.html#compare">Compare the '+countWord+'</a>'+(PRICING?'<a href="pricing.html">Pricing</a>':'')+'<a href="about.html">About CocoLabs</a><a class="btn btn-dark" href="'+demoHref+'">Book a demo</a></nav>'+
   '</div></header>';
 }
 /* Same columns as the footer of index.html */
@@ -100,7 +112,7 @@ function footer(){
     '<a class="foot-mail" href="mailto:'+COMPANY.email+'">'+COMPANY.email+'</a>'+
     '<div class="foot-social">'+SOCIAL.filter(function(s){return COMPANY[s[0]];}).map(function(s){
       return '<a href="'+COMPANY[s[0]]+'" target="_blank" rel="noopener" aria-label="CocoLabs on '+s[1]+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="'+s[2]+'"/></svg></a>';}).join('')+'</div></div>'+
-   col('Products',ORDER.map(function(o){return [PRODUCTS[o].name,fileFor(o)];}).concat([['Compare all '+countWord,'index.html#compare']]))+
+   col('Products',ORDER.map(function(o){return [PRODUCTS[o].name,fileFor(o)];}).concat([['Compare all '+countWord,'index.html#compare']],PRICING?[['Pricing','pricing.html']]:[]))+
    col('Company',[['About CocoLabs','about.html'],['Book a demo','index.html#contact']].concat(COMPANY.linkedin?[['LinkedIn',COMPANY.linkedin,1]]:[],COMPANY.facebook?[['Facebook',COMPANY.facebook,1]]:[],COMPANY.instagram?[['Instagram',COMPANY.instagram,1]]:[]))+
    col('Legal',[['Company details','company.html'],['Privacy notice','privacy.html'],['Terms of use','terms.html'],['Refunds and cancellation','refunds.html']])+
    '</div><div class="wrap foot-base"><span>© 2026 '+COMPANY.legal+' · Registry code '+COMPANY.registry+' · '+COMPANY.address+' (EU)</span></div></footer>';
@@ -175,8 +187,8 @@ function document(k){
 ORDER.forEach(function(k){fs.writeFileSync(fileFor(k),document(k));console.log('wrote',fileFor(k));});
 
 /* A page of plain-words sections: privacy notice, terms of use, company details */
-function textPage(eyebrow,h2,lede,parts){
-  return '<main class="wrap"><section class="sec" aria-labelledby="text-h"><div class="sec-h"><span class="eyebrow">'+eyebrow+'</span><h2 id="text-h">'+h2+'</h2><p>'+lede+'</p></div>'+
+function textPage(eyebrow,h2,lede,parts,top){
+  return '<main class="wrap"><section class="sec" aria-labelledby="text-h"><div class="sec-h"><span class="eyebrow">'+eyebrow+'</span><h2 id="text-h">'+h2+'</h2><p>'+lede+'</p></div>'+(top||'')+
     '<div style="display:flex;flex-direction:column;gap:22px;max-width:760px">'+parts.map(function(s){
       return '<div style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:22px">'+s[0]+'</h3>'+s[1].replace(/<ul>/g,'<ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">')+'</div>';
     }).join('')+'</div></section></main>';
@@ -237,6 +249,26 @@ function refunds(){
   ];
   return head('Refunds and cancellation · CocoLabs','How to cancel a CocoLabs subscription and when you get your money back.','refunds')+
    body('route',GENERATED,null,textPage('Refunds and cancellation','Refunds and cancellation','Short and in plain words.',parts));
+}
+
+/* The pricing page; PRICING is near the top of this file */
+function pricing(){
+  var cards='<div class="price-grid">'+PRICING.plans.map(function(p){var q=PRODUCTS[p.k];
+    return '<div class="plan" style="--pt:var(--'+p.k+'-tint);--pl:var(--'+p.k+'-line);--pc:var(--'+p.k+'-text)">'+logo(p.k,52)+
+     '<div><h3>'+q.name+'</h3><span class="tag t-'+p.k+'">'+q.tag+'</span></div>'+
+     '<p class="amt"><b>'+p.price+'</b> <span>'+p.unit+'</span></p><p class="alt">'+p.alt+'</p>'+
+     '<ul>'+p.items.map(function(i){return '<li>'+ic('check',18)+'<span>'+i+'</span></li>';}).join('')+'</ul>'+
+     '<a class="btn btn-dark" href="index.html?demo='+q.name+'#contact">Get started</a>'+
+     '<a class="go t-'+p.k+'" href="'+fileFor(p.k)+'">More about '+q.name+' →</a></div>';}).join('')+'</div>';
+  var parts=[
+    ['Every plan includes','<ul><li>Hosting, updates and new features as they ship.</li><li>Email support at '+mail()+'.</li><li>Export of your data at any time.</li><li>Help moving your existing data in.</li></ul>'],
+    ['How you pay','<ul><li>Prices are in euros. No VAT is added: '+COMPANY.legal+' is not registered for VAT. If that changes, any VAT is shown before you pay.</li><li>Plans are billed in advance, monthly or yearly, and renew until you cancel.</li><li>Pay by card (processed securely by Stripe) or by bank transfer against an invoice.</li><li>A larger team, more than 50 users or employees? Write to us for a volume price.</li></ul>'],
+    ['Cancelling and refunds','<p>Cancel at any time; you keep access to the end of the period you paid for. Your first payment for a product is refunded in full if you ask within 14 days. The details are in <a style="text-decoration:underline" href="refunds.html">Refunds and cancellation</a>.</p>'],
+    ['Custom software','<p>Software we build for you is priced per project, in a written proposal with the price and milestones before any work starts. See <a style="text-decoration:underline" href="index.html#build">Built for you</a>.</p>'],
+    ['Changes','<p>Prices last updated: '+PRICING.updated+'. If a price changes, existing customers hear by email at least 30 days before it applies to them.</p>']
+  ];
+  return head('Pricing · CocoLabs','Prices for CocoRoute, CocoMio and CocoTrado, in euros, billed monthly or yearly.','pricing')+
+   body('route',GENERATED,null,textPage('Pricing','Simple prices, in euros','One price per product, billed monthly or yearly. Cancel any time.',parts,cards));
 }
 
 /* Company details (imprint), from COMPANY and the public Business Register entry */
@@ -356,5 +388,6 @@ function notFound(){
    body('route',GENERATED,null,main);
 }
 
-[['privacy.html',privacy],['terms.html',terms],['refunds.html',refunds],['company.html',company],['about.html',about],['404.html',notFound]].forEach(function(f){fs.writeFileSync(f[0],f[1]());console.log('wrote',f[0]);});
+if(!PRICING&&fs.existsSync('pricing.html')){fs.unlinkSync('pricing.html');console.log('deleted pricing.html');}
+[['privacy.html',privacy],['terms.html',terms],['refunds.html',refunds],['company.html',company],['about.html',about],['404.html',notFound]].concat(PRICING?[['pricing.html',pricing]]:[]).forEach(function(f){fs.writeFileSync(f[0],f[1]());console.log('wrote',f[0]);});
 var gaps=aboutGaps();if(gaps)console.log('about.html is not final yet: '+gaps+' draft'+(gaps>1?'s or placeholders':' or placeholder')+' left (ABOUT in build-products.js)');
